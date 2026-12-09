@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Headroom — 5년 뒤, 이 저장소는 버티는가</title>
+<meta name="description" content="디지털 보존 용량 계획을 붙여넣으면 컬렉션마다 5년 뒤 필요량과 할당량의 여유·복제 3-2-1·매체 수명·이전 계획·무결성 검증·비용 근거·필수 기록 보호를 여덟 신호로 견주어, 먼저 포화되는 컬렉션과 위험한 사본을 짚어 줍니다. 대장은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/headroom/">
+<meta name="theme-color" content="#f5f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Headroom">
+<meta property="og:title" content="5년 뒤, 이 저장소는 버티는가">
+<meta property="og:description" content="5년 필요량·사본 3-2-1·매체 수명·이전·검증·비용을 여덟 신호로. 먼저 포화되는 컬렉션을 짚습니다. 대장은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/headroom/">
+<meta property="og:image" content="https://changgi.github.io/headroom/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Headroom 화면 — 컬렉션별 5년 용량 판정">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Headroom — 5년 뒤, 이 저장소는 버티는가">
+<meta name="twitter:description" content="용량 여유·복제·매체 수명·검증·비용을 한 화면에서. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/headroom/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8a4b1f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">대장 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Headroom 홈">
+      <span class="brand__mark" aria-hidden="true">HR</span>
+      <span class="brand__name"><b>Headroom</b><span>디지털 보존 용량 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">대장</a>
+      <a href="#scorecard">판정</a>
+      <a href="#collections">컬렉션</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Five years, eight checks</p>
+      <h1 id="hero-title">5년 뒤, 이 저장소는<br>버티는가</h1>
+      <p class="lede">디지털 보존 용량 계획을 그대로 넣으면 컬렉션마다 여덟 신호 — 5년 뒤 필요량과 할당량의 여유, 사본 3·매체 2종·외부 1의 복제, 매체 수명의 80%, 이전 계획, 무결성 검증 주기, 단가와 예산의 근거, 필수 기록 보호, 식별과 단위 — 를 견주어 어느 컬렉션이 먼저 포화되고 어디서 사본이 모자라는지 가려냅니다. 포화 연도와 5년 누적 비용을 함께 적고, 고칠 순서를 남깁니다. 대장은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 대장 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>5년</b><span>전망 기간</span></li>
+        <li><b>3-2-1</b><span>복제 원칙</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 보존 용량 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛공원관리공단 디지털 아카이브 2026년</b>
+        <span>8 컬렉션</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">C</span>
+          <span class="specimen__num">66.7</span>
+          <span class="specimen__unit">/ 100<br>지적 11건</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>용량 여유</li>
+          <li data-on="0"><i></i>복제</li>
+          <li data-on="0"><i></i>매체 수명</li>
+          <li data-on="0"><i></i>검증</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>컬렉션</th><th>5년 뒤</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>전자문서</td><td>291.7 / 200</td><td>용량 부족</td></tr>
+            <tr><td>조사 연구자료</td><td>139.2 / 60</td><td>용량 부족</td></tr>
+            <tr><td>행정 박물</td><td>4.4 / 3</td><td>사본 부족</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>현재 <b>232 TB</b></span><span>5년 뒤 <b>1,395.6 TB</b></span><span>첫 포화 <b>2027</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 대장</p>
+      <h2 id="input-title">용량 계획을 그대로 넣으세요</h2>
+      <p class="sec__lede">머리글 한 줄과 컬렉션마다 한 줄이면 됩니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 표를 붙여넣어도 됩니다. 용량은 TB로 읽고 GB는 1,000분의 1로 환산합니다. 대장은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>디지털 보존 용량 대장</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>대장 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 손볼 곳이 많은 대장</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 5년을 버티는 대장</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">디지털 보존 용량 대장</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 컬렉션, 보존기간, 현재량(TB), 연증가율, 할당량(TB), 사본수, 매체종류, 오프사이트, 매체연식, 매체수명, 최근이전, 검증주기, 단가(원/TB/년), 연예산(원). 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">이 계획으로 5년을 버티나</h2>
+      <p class="sec__lede">점수는 여덟 신호의 합입니다. 점수와 별도로, 이 도구가 보지 못하는 것(실제 디스크의 건강, 계약의 단가 조항, 재해 복구 훈련, 매체의 실제 오류율)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>보존 용량 정합 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="collections" class="sec" aria-labelledby="collections-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 컬렉션</p>
+      <h2 id="collections-title">어느 컬렉션이 먼저 차는가</h2>
+      <p class="sec__lede">막대는 해마다 사본까지 포함한 실제 점유량이고, 점선은 지금 할당량의 합입니다. 선을 넘는 해가 포화 연도입니다. 컬렉션 표에서 5년 뒤 필요량과 할당량을 나란히 보세요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>5년 점유량 전망</h3><span class="panel__note" id="curve-note">—</span></div>
+      <div class="curve" id="curve-box" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>할당 안</li>
+        <li data-k="tight"><i></i>할당 초과</li>
+        <li data-k="cap"><i></i>할당량 합계</li>
+      </ul>
+      <ul class="vc-kpis">
+        <li><b id="k-rows">0</b><span>컬렉션</span></li>
+        <li><b id="k-now">—</b><span>현재 점유 (TB)</span></li>
+        <li><b id="k-need">—</b><span>5년 뒤 필요 (TB)</span></li>
+        <li><b id="k-sat">—</b><span>첫 포화</span></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>컬렉션과 사본</h3>
+        <div class="toolbar__right">
+          <div class="segmented" role="group" aria-label="문제 유형 필터">
+            <button class="seg2" data-code="all" aria-pressed="true" type="button">전체</button>
+            <button class="seg2" data-code="capacity" aria-pressed="false" type="button">용량</button>
+            <button class="seg2" data-code="redundancy" aria-pressed="false" type="button">복제</button>
+            <button class="seg2" data-code="verify" aria-pressed="false" type="button">검증</button>
+            <button class="seg2" data-code="cost" aria-pressed="false" type="button">비용</button>
+          </div>
+          <span class="panel__note" id="ident-note">—</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="ident-table">
+          <thead><tr><th>컬렉션</th><th>보존기간</th><th>현재 TB</th><th>사본</th><th>5년 뒤 필요</th><th>할당</th><th>여유</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="ident-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 고칠 세 가지</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 고친 뒤 같은 대장을 다시 넣어 점수와 포화 연도가 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(컬렉션 수, 전망 기간, 사본 배수, 적용한 여유율과 근거)을 함께 적습니다. 이 보고서는 예산 편성을 대신하지 않고, 검토 회의에 올릴 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>용량은 사본까지 센다</h3>
+        <p>5년 뒤 필요량은 현재량 × 사본 수 × (1 + 연증가율)^5로 계산하고, 할당량이 그 115% 이상일 때 여유가 있다고 봅니다. 15%는 이 도구가 정한 최소 여유입니다. 컬렉션마다 증가율이 다르므로 합계가 아니라 컬렉션 단위로 판정하며, 포화 연도는 사본 포함 점유량이 할당량을 넘는 첫 해입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>사본 셋, 매체 둘, 바깥 하나</h3>
+        <p>사본 3개 이상, 매체 2종 이상, 기관 밖 사본 1개 이상(3-2-1)을 기본으로 봅니다. 매체는 수명의 80%가 지나면 이전 대상으로, 무결성 검증은 영구·30년 기록이 6개월, 그 밖이 12개월을 넘으면 지적으로 봅니다. 기관의 보존 정책이 다른 값을 정하면 대장의 열에 그 값을 적으세요.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>대장은 남지 않는다</h3>
+        <p>붙여넣은 대장은 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 단가는 원/TB/년으로 읽고, 5년 비용은 해마다 늘어난 점유량에 단가를 곱해 더한 추정치입니다. 표본은 모두 가상 기관의 가상 컬렉션입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 대장에 적힌 값만 봅니다. 실제 디스크·테이프의 건강 상태, 계약서의 단가 조항과 약정, 재해 복구 훈련 결과, 매체의 실제 오류율은 확인하지 못합니다. 견적·계약이 이 계산과 다르면 계약을 먼저 따르세요.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Headroom</strong>
+        <p>디지털 보존 용량 계획에서 5년 뒤 필요량과 할당량의 여유·복제 3-2-1·매체 수명·이전 계획·무결성 검증·비용 근거를 여덟 신호로 견주어, 먼저 포화되는 컬렉션과 위험한 사본을 짚는 정적 페이지입니다. 대장을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/headroom">GitHub 저장소</a>
+        <a href="https://github.com/changgi/headroom/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/headroom/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 대장을 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>

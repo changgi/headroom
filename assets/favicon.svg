@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Headroom">
+<rect width="64" height="64" rx="13" fill="#22304d"/>
+<rect x="15" y="40" width="9" height="12" rx="2" fill="#f6f3e9"/>
+<rect x="27.5" y="32" width="9" height="20" rx="2" fill="#f6f3e9"/>
+<rect x="40" y="22" width="9" height="30" rx="2" fill="#a13f26"/>
+<path d="M13 30h38" stroke="#f6f3e9" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+</svg>

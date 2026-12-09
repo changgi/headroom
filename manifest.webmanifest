@@ -1,0 +1,14 @@
+{
+  "name": "headroom",
+  "short_name": "Headroom",
+  "description": "디지털 보존 용량 계획에서 5년 여유·복제 3-2-1·매체 수명·이전·검증을 여덟 신호로 판정하고, 먼저 포화되는 컬렉션을 짚습니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#22304d",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
