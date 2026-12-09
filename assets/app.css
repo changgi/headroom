@@ -1110,3 +1110,9 @@ select.text-input { width: 118px; }
 .legend [data-k="ok"] i { background: var(--navy); }
 .legend [data-k="tight"] i { background: var(--signal); }
 .legend [data-k="cap"] i { width: 16px; height: 2px; background: var(--signal); }
+
+/* English labels are longer: keep the filter group inside a 390px panel. */
+@media (max-width: 640px) {
+  .segmented { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .seg, .seg2 { padding: 0 10px; }
+}
